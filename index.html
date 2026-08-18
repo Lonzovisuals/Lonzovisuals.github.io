@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Lonzo Visuals — Premium creative visual portfolio. Creativity with zero adult supervision.">
+  <title>Lonzo Visuals</title>
+
+  <style>
+    /* ============================================
+       FONT FACES — TT Commons
+       ============================================ */
+    @font-face {
+      font-family: 'TT Commons';
+      src: url('TT Commons Black.otf') format('opentype');
+      font-weight: 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'TT Commons';
+      src: url('TT Commons ExtraBold.otf') format('opentype');
+      font-weight: 800;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'TT Commons';
+      src: url('TT Commons Bold.otf') format('opentype');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'TT Commons';
+      src: url('TT Commons DemiBold.otf') format('opentype');
+      font-weight: 600;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'TT Commons';
+      src: url('TT Commons Medium.otf') format('opentype');
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'TT Commons';
+      src: url('TT Commons Regular.otf') format('opentype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'TT Commons';
+      src: url('TT Commons Light.otf') format('opentype');
+      font-weight: 300;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'TT Commons';
+      src: url('TT Commons Thin.otf') format('opentype');
+      font-weight: 100;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    /* ============================================
+       CUSTOM PROPERTIES
+       ============================================ */
+    :root {
+      --black: #000000;
+      --white: #ffffff;
+      --text-ghost: rgba(255, 255, 255, 0.04);
+      --text-muted: rgba(255, 255, 255, 0.45);
+      --frost-bg: rgba(255, 255, 255, 0.08);
+      --frost-border: rgba(255, 255, 255, 0.06);
+      --glow-soft: rgba(200, 200, 220, 0.12);
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease-smooth: cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    /* ============================================
+       RESET
+       ============================================ */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      font-family: 'TT Commons', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--black);
+      color: var(--white);
+      overflow: hidden;
+      width: 100vw;
+      height: 100vh;
+      position: relative;
+    }
+
+    /* ============================================
+       PAGE WRAPPER
+       ============================================ */
+    .page {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* ============================================
+       BACKGROUND TEXT — "visuals"
+       ============================================ */
+    .bg-text {
+      position: absolute;
+      top: 55%;
+      left: 50%;
+      transform: translate(-60%, -60%);
+      font-family: 'TT Commons', sans-serif;
+      font-weight: 300;
+      font-size: clamp(90px, 18vw, 300px);
+      letter-spacing: 0.08em;
+      color: var(--text-ghost);
+      white-space: nowrap;
+      user-select: none;
+      pointer-events: none;
+      z-index: 1;
+      will-change: opacity, filter;
+      transition: opacity 0.9s var(--ease-smooth),
+                  filter 0.9s var(--ease-smooth);
+    }
+
+    .page.active .bg-text {
+      opacity: 0.5;
+      filter: blur(6px);
+    }
+
+    /* ============================================
+       HERO GIF — CENTER
+       ============================================ */
+    .hero {
+      position: relative;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      will-change: opacity, transform, filter;
+      transition: opacity 0.8s var(--ease-smooth),
+                  transform 0.8s var(--ease-smooth),
+                  filter 0.8s var(--ease-smooth);
+    }
+
+    .hero-gif {
+      width: clamp(240px, 40vw, 500px);
+      height: auto;
+      display: block;
+    }
+
+    /* When second state is active: GIF stays visible but fades + blurs */
+    .page.active .hero {
+      opacity: 0.25;
+      transform: scale(0.97);
+      filter: blur(8px);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* ============================================
+       STAR BUTTON — TOP RIGHT
+       ============================================ */
+    .star-btn {
+      position: fixed;
+      top: 22px;
+      right: 24px;
+      z-index: 100;
+      width: 58px;
+      height: 58px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0;
+      outline: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      will-change: transform;
+      transition: transform 0.5s var(--ease-spring),
+                  opacity 0.3s ease;
+      opacity: 0.6;
+    }
+
+    .star-btn svg {
+      width: 100%;
+      height: 100%;
+      fill: var(--white);
+    }
+
+    .star-btn:hover {
+      opacity: 1;
+      transform: scale(1.15) rotate(15deg);
+    }
+
+    .star-btn:active {
+      transform: scale(0.9) rotate(-5deg);
+    }
+
+    .star-btn.is-active {
+      opacity: 1;
+      transform: rotate(90deg);
+    }
+
+    .star-btn.is-active:hover {
+      transform: rotate(105deg) scale(1.15);
+    }
+
+    /* ============================================
+       FOOTER
+       ============================================ */
+    .footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 55;
+      text-align: center;
+      padding: 22px 20px;
+      font-family: 'TT Commons', sans-serif;
+      font-weight: 400;
+      font-size: clamp(11px, 1.3vw, 14px);
+      letter-spacing: 0.03em;
+      color: var(--text-muted);
+    }
+
+    /* ============================================
+       SECOND STATE OVERLAY
+       ============================================ */
+    .overlay {
+      position: absolute;
+      top: 0;
+      left: 10px;
+      width: 100%;
+      height: 100%;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      opacity: 0;
+      will-change: opacity;
+      transition: opacity 0.7s var(--ease-smooth);
+    }
+
+    .page.active .overlay {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* ============================================
+       FROSTED GLASS PILL
+       ============================================ */
+    .frost-pill {
+      position: absolute;
+      width: clamp(300px, 48vw, 620px);
+      height: clamp(100px, 14vw, 180px);
+      border-radius: 80px;
+      background: var(--frost-bg);
+      border: 1px solid var(--frost-border);
+      backdrop-filter: blur(40px);
+      -webkit-backdrop-filter: blur(40px);
+      box-shadow:
+        0 0 80px 20px var(--glow-soft),
+        0 0 160px 60px rgba(180, 180, 200, 0.04),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      will-change: transform, opacity;
+      opacity: 0;
+      transform: scale(0.8);
+      transition: opacity 0.8s var(--ease-smooth) 0.1s,
+                  transform 1s var(--ease-out-expo) 0.1s;
+    }
+
+    .page.active .frost-pill {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Soft ambient glow behind the pill */
+    .frost-pill::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 120%;
+      height: 200%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: radial-gradient(
+        ellipse at center,
+        rgba(200, 200, 230, 0.06) 0%,
+        rgba(180, 180, 210, 0.03) 40%,
+        transparent 70%
+      );
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* Secondary subtle organic glow */
+    .frost-pill::after {
+      content: '';
+      position: absolute;
+      top: 55%;
+      left: 60%;
+      width: 60%;
+      height: 140%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: radial-gradient(
+        ellipse at center,
+        rgba(220, 220, 240, 0.05) 0%,
+        transparent 70%
+      );
+      pointer-events: none;
+      z-index: -1;
+      animation: glowDrift 8s ease-in-out infinite;
+    }
+
+    @keyframes glowDrift {
+      0%, 100% { transform: translate(-50%, -50%) translateX(0); }
+      50% { transform: translate(-50%, -50%) translateX(15px); }
+    }
+
+    /* ============================================
+       SUPERVISION IMAGE
+       ============================================ */
+    .supervision {
+      position: relative;
+      z-index: 11;
+      width: clamp(260px, 44vw, 560px);
+      height: auto;
+      opacity: 0;
+      transform: translateY(12px) scale(0.96);
+      will-change: opacity, transform;
+      transition: opacity 0.7s var(--ease-smooth) 0.25s,
+                  transform 0.85s var(--ease-out-expo) 0.25s;
+    }
+
+    .page.active .supervision {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* ============================================
+       SUBTLE FILM GRAIN
+       ============================================ */
+    .grain {
+      position: fixed;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      z-index: 9999;
+      pointer-events: none;
+      opacity: 0.02;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      animation: grainAnim 0.4s steps(6) infinite;
+    }
+
+    @keyframes grainAnim {
+      0%, 100% { transform: translate(0, 0); }
+      20% { transform: translate(-2%, -3%); }
+      40% { transform: translate(3%, 1%); }
+      60% { transform: translate(-1%, 4%); }
+      80% { transform: translate(2%, -2%); }
+    }
+
+    /* ============================================
+       ENTRANCE ANIMATIONS
+       ============================================ */
+    .page {
+      opacity: 0;
+      animation: fadeIn 1s var(--ease-smooth) 0.1s forwards;
+    }
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    .bg-text {
+      animation: bgTextIn 1.5s var(--ease-smooth) 0.2s both;
+    }
+    @keyframes bgTextIn {
+      from {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(1.94);
+        filter: blur(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+        filter: blur(0);
+      }
+    }
+    /* Override entrance when state-two is active */
+    .page.active .bg-text {
+      animation: none;
+    }
+
+    .hero {
+      animation: heroIn 1s var(--ease-out-expo) 0.35s both;
+    }
+    @keyframes heroIn {
+      from {
+        opacity: 0;
+        transform: scale(0.92) translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+    .page.active .hero {
+      animation: none;
+    }
+
+    .star-btn {
+      animation: starIn 0.7s var(--ease-spring) 0.7s both;
+    }
+    @keyframes starIn {
+      from {
+        opacity: 0;
+        transform: scale(0.4) rotate(-30deg);
+      }
+      to {
+        opacity: 0.6;
+        transform: scale(1) rotate(0deg);
+      }
+    }
+
+    .footer {
+      animation: footerIn 0.8s var(--ease-smooth) 0.9s both;
+    }
+    @keyframes footerIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ============================================
+       RESPONSIVE
+       ============================================ */
+    @media (max-width: 768px) {
+      .star-btn {
+        top: 16px;
+        right: 16px;
+        width: 30px;
+        height: 30px;
+      }
+
+      .footer {
+        padding: 16px 14px;
+        font-size: 10px;
+      }
+
+      .hero-gif {
+        width: clamp(200px, 68vw, 340px);
+      }
+
+      .frost-pill {
+        width: clamp(260px, 80vw, 380px);
+        height: clamp(80px, 20vw, 130px);
+        border-radius: 50px;
+      }
+
+      .supervision {
+        width: clamp(220px, 72vw, 340px);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .bg-text {
+        font-size: clamp(60px, 22vw, 110px);
+      }
+
+      .star-btn {
+        top: 12px;
+        right: 12px;
+        width: 26px;
+        height: 26px;
+      }
+
+      .frost-pill {
+        width: clamp(240px, 85vw, 320px);
+        height: clamp(70px, 22vw, 110px);
+        border-radius: 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Film grain texture -->
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Star toggle button -->
+  <button class="star-btn" id="starBtn" type="button" aria-label="Toggle project view">
+    <svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="m247.443 97.993-39.658 81.598-88.949 17.863c-.002 0-.003 0-.004.001-7.326 1.474-13.179 6.845-15.274 14.018-2.096 7.175-.053 14.852 5.331 20.038l65.35 62.932-10.499 90.117c-.864 7.426 2.436 14.653 8.612 18.863 6.177 4.209 14.11 4.639 20.704 1.121l80.046-42.704 82.461 37.832c6.793 3.116 14.687 2.211 20.599-2.36 3.417-2.643 5.815-6.234 6.978-10.216.849-2.907 1.04-6.023.488-9.13l-15.879-89.325 61.462-66.734c5.064-5.499 6.642-13.285 4.12-20.324-2.522-7.034-8.688-12.045-16.092-13.075l-89.859-12.502-44.474-79.071c-3.663-6.517-10.58-10.427-18.058-10.204-7.466.226-14.136 4.541-17.405 11.262zm60.436 96.374c1.99 3.539 5.519 5.944 9.54 6.503l84.938 11.818-58.096 63.079c-2.748 2.986-3.946 7.086-3.237 11.082l15.009 84.433-77.945-35.759c-3.69-1.693-7.958-1.566-11.54.346l-75.662 40.365 9.922-85.181c.47-4.032-.971-8.052-3.895-10.868l-61.77-59.485 84.077-16.885c3.98-.799 7.358-3.412 9.133-7.063l37.487-77.129zm-297.611-10.142c-39.577 135.497 38.459 277.93 173.956 317.508s277.93-38.459 317.508-173.956-38.458-277.932-173.956-317.51-277.931 38.46-317.508 173.958zm466.507 136.262c-35.558 121.736-163.525 191.846-285.261 156.289s-191.847-163.526-156.289-285.262 163.526-191.847 285.261-156.289 191.847 163.525 156.289 285.262z"/>
+    </svg>
+  </button>
+
+  <!-- Main page -->
+  <main class="page" id="page">
+
+    <!-- Background text -->
+    <div class="bg-text" aria-hidden="true"></div>
+
+    <!-- Centered hero GIF -->
+    <div class="hero" id="hero">
+      <img class="hero-gif" src="lonzogif.gif" alt="Lonzo Visuals creative reel" loading="eager" draggable="false">
+    </div>
+
+    <!-- Second state overlay -->
+    <section class="overlay" id="overlay" aria-label="Supervision project">
+      <div class="frost-pill" aria-hidden="true"></div>
+      <img class="supervision" src="supervision.png" alt="Creativity with zero adult supervision" draggable="false">
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">©2026 Lonzo Visuals LLC. All copyrights reserved.</footer>
+
+  <script>
+    /* ============================================
+       STATE TOGGLE
+       ============================================ */
+    const page    = document.getElementById('page');
+    const starBtn = document.getElementById('starBtn');
+    let active = false;
+
+    starBtn.addEventListener('click', () => {
+      active = !active;
+      page.classList.toggle('active', active);
+      starBtn.classList.toggle('is-active', active);
+    });
+
+    /* Escape to close */
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && active) {
+        active = false;
+        page.classList.remove('active');
+        starBtn.classList.remove('is-active');
+      }
+    });
+
+    /* ============================================
+       CURSOR GLOW — desktop only
+       ============================================ */
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      const glow = document.createElement('div');
+      Object.assign(glow.style, {
+        position: 'fixed',
+        width: '300px',
+        height: '300px',
+        borderRadius: '100%',
+        background: 'radial-gradient(circle, rgba(255,255,255,0.025) 0%, transparent 100%)',
+        pointerEvents: 'none',
+        zIndex: '1',
+        transform: 'translate(-50%,-50%)',
+        willChange: 'left, top',
+      });
+      glow.setAttribute('aria-hidden', 'true');
+      document.body.prepend(glow);
+
+      let raf = null;
+      document.addEventListener('mousemove', (e) => {
+        if (!raf) {
+          raf = requestAnimationFrame(() => {
+            glow.style.left = e.clientX + 'px';
+            glow.style.top  = e.clientY + 'px';
+            raf = null;
+          });
+        }
+      });
+    }
+  </script>
+
+</body>
+</html>
